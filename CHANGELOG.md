@@ -12,6 +12,11 @@ projet adhère au [versionnage sémantique](https://semver.org/lang/fr/).
   par Vitest 5.
 - Ajout d'un fichier `.nvmrc` pour harmoniser les environnements locaux.
 
+### Corrigé
+
+- `src/config.js` n'est plus exclu par `.gitignore` : le motif ne cible plus que
+  le fichier de configuration local à la racine.
+
 ## [1.1.0] - 2026-12-10
 
 ### Ajouté

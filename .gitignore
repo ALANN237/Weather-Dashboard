@@ -9,9 +9,8 @@ coverage/
 .env
 .env.*
 !.env.example
-config.js
+/config.js
 config.local.js
-src/config.local.js
 
 # Editor / OS
 .vscode/
