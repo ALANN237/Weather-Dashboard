@@ -4,6 +4,14 @@ Toutes les évolutions notables de ce projet sont documentées ici.
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le
 projet adhère au [versionnage sémantique](https://semver.org/lang/fr/).
 
+## [1.1.1] - 2026-12-10
+
+### Modifié
+
+- Workflow CI et prérequis alignés sur Node.js 22.12+, version minimale requise
+  par Vitest 5.
+- Ajout d'un fichier `.nvmrc` pour harmoniser les environnements locaux.
+
 ## [1.1.0] - 2026-12-10
 
 ### Ajouté

@@ -1,6 +1,6 @@
 {
   "name": "weather-dashboard",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "private": true,
   "type": "module",
   "description": "Tableau de bord météo : météo actuelle, prévisions 5 jours et carte 3D interactive via OpenWeatherMap ou Open-Meteo (sans clé), avec Chart.js et MapLibre GL JS.",
@@ -16,7 +16,7 @@
   ],
   "license": "MIT",
   "engines": {
-    "node": ">=20"
+    "node": ">=22.12.0"
   },
   "scripts": {
     "dev": "vite",

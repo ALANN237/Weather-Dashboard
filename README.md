@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/ALANN237/Weather-Dashboard/actions/workflows/ci.yml/badge.svg)](https://github.com/ALANN237/Weather-Dashboard/actions/workflows/ci.yml)
 [![Licence : MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
-[![Node.js ≥ 20](https://img.shields.io/badge/node-%E2%89%A520-339933.svg)](https://nodejs.org/)
+[![Node.js ≥ 22.12](https://img.shields.io/badge/node-%E2%89%A522.12-339933.svg)](https://nodejs.org/)
 
 Tableau de bord météo pédagogique et prêt pour un portfolio : recherche d'une
 ville, météo actuelle détaillée, prévisions sur 5 jours visualisées avec un
@@ -114,7 +114,7 @@ Application de démonstration prête à déployer sur Vercel, Netlify ou GitHub 
 
 ## Prérequis
 
-- **Node.js ≥ 20** et npm.
+- **Node.js ≥ 22.12** et npm.
 - **Aucune clé requise** : l'app fonctionne avec Open-Meteo.
 - Optionnel : un **compte OpenWeatherMap** gratuit et une clé API pour utiliser
   OWM et les couches météo de la carte 3D.
