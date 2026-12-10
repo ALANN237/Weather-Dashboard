@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Weather Dashboard — consultez la météo actuelle et les prévisions sur 5 jours de n'importe quelle ville, avec un graphique interactif."
+    />
+    <meta name="theme-color" content="#0ea5e9" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Weather Dashboard — Météo actuelle & prévisions</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Aller au contenu</a>
+
+    <header class="app-header">
+      <div class="app-header__inner">
+        <div class="brand">
+          <span class="brand__logo" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+              <circle cx="24" cy="24" r="9" stroke="currentColor" stroke-width="3" />
+              <path
+                d="M23 48h22a8 8 0 0 0 .7-15.97A13 13 0 0 0 20.2 29.9 8.5 8.5 0 0 0 23 48Z"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </span>
+          <div class="brand__text">
+            <h1 class="brand__title">Weather Dashboard</h1>
+            <p class="brand__subtitle" data-i18n="app.subtitle">Météo actuelle et prévisions en un coup d'œil</p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button id="geoBtn" class="btn btn--ghost" type="button" data-i18n-aria-label="header.geo">
+            <span class="btn__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+                <circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.8" />
+              </svg>
+            </span>
+            <span data-i18n="header.geo">Ma position</span>
+          </button>
+
+          <button id="langBtn" class="btn btn--ghost btn--compact" type="button" aria-label="Switch to English">
+            EN
+          </button>
+
+          <button id="themeBtn" class="btn btn--icon" type="button" aria-pressed="false">
+            <span id="themeIcon" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="app-main">
+      <section class="search" aria-labelledby="searchTitle">
+        <h2 id="searchTitle" class="sr-only" data-i18n="search.title">Rechercher une ville</h2>
+        <form id="searchForm" class="search__form" role="search" novalidate>
+          <div class="search__field">
+            <span class="search__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8" />
+                <path d="m16.5 16.5 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+              </svg>
+            </span>
+            <label for="cityInput" class="sr-only" data-i18n="search.label">Nom de la ville</label>
+            <input
+              id="cityInput"
+              name="city"
+              type="text"
+              list="recentCities"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="Ex. Paris, Lyon, Montréal…"
+              aria-describedby="formError"
+              data-i18n-placeholder="search.placeholder"
+            />
+            <datalist id="recentCities"></datalist>
+          </div>
+          <button id="searchBtn" type="submit" class="btn btn--primary">
+            <span data-i18n="search.button">Rechercher</span>
+          </button>
+        </form>
+        <p id="formError" class="form-error" role="alert" hidden></p>
+      </section>
+
+      <div id="loader" class="loader" role="status" aria-live="polite" hidden>
+        <span class="spinner" aria-hidden="true"></span>
+        <span data-i18n="status.loading">Chargement des données météo…</span>
+      </div>
+
+      <section id="errorState" class="error-state" role="alert" hidden>
+        <span class="error-state__icon" aria-hidden="true">!</span>
+        <div class="error-state__body">
+          <h2 id="errorTitle" data-i18n="error.title">Oups, un problème est survenu</h2>
+          <p id="errorMessage"></p>
+        </div>
+        <button id="retryBtn" class="btn btn--primary" type="button">
+          <span data-i18n="error.retry">Réessayer</span>
+        </button>
+      </section>
+
+      <section id="weatherSection" class="weather" aria-labelledby="placeName" hidden>
+        <article class="current-card">
+          <header class="current-card__head">
+            <div>
+              <p class="current-card__place" id="placeName">—</p>
+              <p class="current-card__time" id="localTime">—</p>
+            </div>
+            <p class="current-card__badge">
+              <span class="dot" aria-hidden="true"></span>
+              <span data-i18n="weather.now">Maintenant</span>
+            </p>
+          </header>
+
+          <div class="current-card__main">
+            <div class="current-card__icon" id="weatherIcon" aria-hidden="true"></div>
+            <p class="current-card__temp">
+              <span id="tempValue">--</span><span class="current-card__unit">°C</span>
+            </p>
+            <div class="current-card__condition">
+              <p id="condition">—</p>
+              <p id="feelsLike" class="muted">—</p>
+            </div>
+          </div>
+
+          <dl class="metrics">
+            <div class="metric">
+              <dt data-i18n="metrics.humidity">Humidité</dt>
+              <dd id="humidity">—</dd>
+            </div>
+            <div class="metric">
+              <dt data-i18n="metrics.wind">Vent</dt>
+              <dd id="wind">—</dd>
+            </div>
+            <div class="metric">
+              <dt data-i18n="metrics.pressure">Pression</dt>
+              <dd id="pressure">—</dd>
+            </div>
+            <div class="metric">
+              <dt data-i18n="metrics.visibility">Visibilité</dt>
+              <dd id="visibility">—</dd>
+            </div>
+            <div class="metric">
+              <dt data-i18n="metrics.sunrise">Lever du soleil</dt>
+              <dd id="sunrise">—</dd>
+            </div>
+            <div class="metric">
+              <dt data-i18n="metrics.sunset">Coucher du soleil</dt>
+              <dd id="sunset">—</dd>
+            </div>
+          </dl>
+        </article>
+
+        <article class="forecast-card" aria-labelledby="forecastTitle">
+          <header class="forecast-card__head">
+            <h2 id="forecastTitle" data-i18n="forecast.title">Prévisions</h2>
+            <div class="segmented" role="group" aria-label="Période affichée">
+              <button class="segmented__btn is-active" type="button" data-range="24" aria-pressed="true">24 h</button>
+              <button class="segmented__btn" type="button" data-range="48" aria-pressed="false">48 h</button>
+              <button class="segmented__btn" type="button" data-range="120" aria-pressed="false">5 jours</button>
+            </div>
+          </header>
+          <div class="chart-wrap">
+            <canvas id="forecastChart" role="img" aria-label="" data-i18n-aria-label="forecast.aria"></canvas>
+          </div>
+          <p id="chartSummary" class="chart-summary"></p>
+        </article>
+
+        <article id="map3dCard" class="map-card" aria-labelledby="mapTitle" hidden>
+          <header class="map-card__head">
+            <div>
+              <h2 id="mapTitle" data-i18n="map.title">Vue 3D</h2>
+              <p class="map-card__subtitle" data-i18n="map.subtitle">
+                Carte météo interactive en relief
+              </p>
+            </div>
+            <button id="mapRecenterBtn" class="btn btn--ghost btn--compact" type="button" data-i18n="map.recenter">
+              Recentrer
+            </button>
+          </header>
+
+          <div class="map-toolbar">
+            <div class="segmented" role="group" data-i18n-aria-label="map.projectionLabel">
+              <button class="segmented__btn is-active" type="button" data-projection="plan" aria-pressed="true" data-i18n="map.plan">
+                Plan 3D
+              </button>
+              <button class="segmented__btn" type="button" data-projection="globe" aria-pressed="false" data-i18n="map.globe">
+                Globe
+              </button>
+            </div>
+
+            <div class="segmented" role="group" data-i18n-aria-label="map.basemapLabel">
+              <button class="segmented__btn is-active" type="button" data-basemap="map" aria-pressed="true" data-i18n="map.map">
+                Carte
+              </button>
+              <button class="segmented__btn" type="button" data-basemap="satellite" aria-pressed="false" data-i18n="map.satellite">
+                Satellite
+              </button>
+            </div>
+
+            <label class="map-layer">
+              <span class="sr-only" data-i18n="map.layerLabel">Couche météo</span>
+              <select id="mapLayerSelect" data-i18n-aria-label="map.layerLabel">
+                <option value="" data-i18n="map.layer.none">Aucune</option>
+                <option value="radar" data-i18n="map.layer.radar">Radar en direct</option>
+                <option value="temp" data-i18n="map.layer.temp">Température</option>
+                <option value="rain" data-i18n="map.layer.rain">Précipitations</option>
+                <option value="clouds" data-i18n="map.layer.clouds">Nuages</option>
+                <option value="wind" data-i18n="map.layer.wind">Vent</option>
+                <option value="pressure" data-i18n="map.layer.pressure">Pression</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="map-canvas-wrap">
+            <div
+              id="weatherMap"
+              class="map-canvas"
+              role="region"
+              aria-label="Carte météo 3D interactive"
+              data-i18n-aria-label="map.aria"
+            ></div>
+            <div id="mapLoader" class="map-overlay" role="status" aria-live="polite" data-i18n="map.loading">
+              Chargement de la carte 3D…
+            </div>
+            <div id="mapError" class="map-overlay map-overlay--error" role="alert" hidden data-i18n="map.error">
+              La carte 3D n'a pas pu être chargée.
+            </div>
+            <p id="mapHint" class="map-hint" hidden data-i18n="map.unavailable">
+              Ajoutez une clé API pour afficher les couches météo.
+            </p>
+          </div>
+        </article>
+      </section>
+
+      <section id="historySection" class="history" hidden aria-labelledby="historyTitle">
+        <div class="history__head">
+          <h2 id="historyTitle" data-i18n="history.title">Recherches récentes</h2>
+          <button id="clearHistoryBtn" class="btn btn--link" type="button" data-i18n="history.clear">Effacer</button>
+        </div>
+        <ul id="historyList" class="history__list"></ul>
+      </section>
+
+      <p id="statusMessage" class="status-message" role="status" aria-live="polite"></p>
+    </main>
+
+    <footer class="app-footer">
+      <p>
+        <span id="dataSource" data-i18n="footer.dataOpenWeatherMap">Données : OpenWeatherMap</span>
+        <span class="footer-sep" aria-hidden="true">·</span>
+        <a id="dataSourceLink" href="https://openweathermap.org/" target="_blank" rel="noopener noreferrer">openweathermap.org</a>
+      </p>
+      <p class="muted" data-i18n="footer.built">Projet portfolio — démo pédagogique</p>
+    </footer>
+
+    <noscript>
+      <p class="noscript">Activez JavaScript pour utiliser Weather Dashboard.</p>
+    </noscript>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

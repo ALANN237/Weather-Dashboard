@@ -1,0 +1,45 @@
+{
+  "name": "weather-dashboard",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Tableau de bord météo : météo actuelle, prévisions 5 jours et carte 3D interactive via OpenWeatherMap ou Open-Meteo (sans clé), avec Chart.js et MapLibre GL JS.",
+  "keywords": [
+    "weather",
+    "openweathermap",
+    "open-meteo",
+    "chart.js",
+    "maplibre",
+    "map",
+    "vite",
+    "portfolio"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "vite",
+    "start": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix"
+  },
+  "dependencies": {
+    "chart.js": "^4.4.7",
+    "maplibre-gl": "^6.21.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.19.0",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^9.19.0",
+    "globals": "^15.14.0",
+    "jsdom": "^26.0.0",
+    "vite": "^6.0.7",
+    "vitest": "^5.1.2"
+  }
+}
