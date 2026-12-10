@@ -75,7 +75,7 @@ Application de démonstration prête à déployer sur Vercel, Netlify ou GitHub 
 ## Architecture
 
 ```text
-.
+.Weather Dashboard
 ├── api/
 │   ├── weather.js            # Proxy serverless Vercel (clé côté serveur)
 │   └── tiles.js              # Proxy des tuiles météo (clé côté serveur)
